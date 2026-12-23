@@ -102,6 +102,7 @@ class Game:
         if not player.play_cards(indices, self.last_play):
             return False
 
+        self.landlord_cards.clear()
         self.last_play = cards
         self.last_player = self.current_player
         self.passes = 0

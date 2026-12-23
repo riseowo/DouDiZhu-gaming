@@ -53,6 +53,18 @@ def test_two_passes_force_the_last_player_to_become_landlord():
     assert len(final_state["players"][2]["hand"]) == 20
 
 
+def test_landlord_cards_do_not_remain_available_after_the_first_play():
+    game_api.new_game()
+    claimed_state = game_api.claim_landlord()
+    assert len(claimed_state["landlord_cards"]) == 3
+
+    played_state = game_api.play_cards(game_api.PlayRequest(indices=[0]))
+
+    assert played_state["phase"] == "playing"
+    assert played_state["landlord_cards"] == []
+    assert game_api.get_game_state()["landlord_cards"] == []
+
+
 def test_landlord_cannot_be_claimed_twice():
     game_api.new_game()
     game_api.claim_landlord()

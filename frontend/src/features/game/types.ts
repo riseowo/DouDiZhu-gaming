@@ -19,6 +19,7 @@ export type GameState = {
   bidding_player: number;
   current_player: number;
   last_play: CardState[] | null;
+  last_combination: string | null;
   last_player: number | null;
   winner: string | null;
 };

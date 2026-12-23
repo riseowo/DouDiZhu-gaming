@@ -126,7 +126,23 @@
   margin: 0;
 }
 
-.status-details span {
+.status-details p > span:first-child {
+  color: #c6a76b;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.landlord-cards-reveal {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #b99b5b44;
+}
+
+.landlord-cards-reveal > span {
   color: #c6a76b;
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -187,9 +203,9 @@
 .game-page .playing-card {
   position: relative;
   display: block;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 92px;
+  flex: 0 0 70px;
+  width: 70px;
+  height: 100px;
   overflow: hidden;
   padding: 5px;
   border: 1px solid #c9b783;
@@ -215,7 +231,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 0.9;
 }
@@ -233,13 +249,13 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 31px;
+  font-size: 33px;
 }
 
 .game-page .playing-card.is-compact {
-  flex-basis: 42px;
-  width: 42px;
-  height: 60px;
+  flex-basis: 48px;
+  width: 48px;
+  height: 68px;
   border-radius: 6px;
   box-shadow: 0 1px 3px #071b1744, inset 0 0 0 2px #fffdf0, inset 0 0 0 3px #c5ad79;
 }
@@ -247,7 +263,7 @@
 .playing-card.is-compact .playing-card-corner {
   top: 5px;
   left: 5px;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .playing-card.is-compact .playing-card-corner-bottom {
@@ -258,7 +274,7 @@
 }
 
 .playing-card.is-compact .playing-card-center {
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .game-page .playing-card.is-selected {

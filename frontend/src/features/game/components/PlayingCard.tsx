@@ -12,7 +12,7 @@ export default function PlayingCard({
   card,
   selected = false,
   compact = false,
-  disabled = true,
+  disabled = false,
   onClick,
 }: PlayingCardProps) {
   const rank =
@@ -20,15 +20,10 @@ export default function PlayingCard({
     card.value === "MAJOR_JOKER" ? "BJ" :
     card.rank;
   const color = card.red ? "red" : "black";
-
-  return (
-    <button
-      type="button"
-      className={`playing-card ${color} ${selected ? "is-selected" : ""} ${compact ? "is-compact" : ""}`}
-      disabled={disabled}
-      onClick={onClick}
-      aria-label={`${rank} ${card.suit.toLowerCase()}`}
-    >
+  const className = `playing-card ${color} ${selected ? "is-selected" : ""} ${compact ? "is-compact" : ""}`;
+  const label = `${rank} ${card.suit.toLowerCase()}`;
+  const face = (
+    <>
       <span className="playing-card-corner">
         <span>{rank}</span>
         <span>{card.symbol}</span>
@@ -38,6 +33,26 @@ export default function PlayingCard({
         <span>{rank}</span>
         <span>{card.symbol}</span>
       </span>
+    </>
+  );
+
+  if (!onClick) {
+    return (
+      <div className={className} role="img" aria-label={label}>
+        {face}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={className}
+      disabled={disabled}
+      onClick={onClick}
+      aria-label={label}
+    >
+      {face}
     </button>
   );
 }

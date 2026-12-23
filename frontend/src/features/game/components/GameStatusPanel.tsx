@@ -6,6 +6,14 @@ type GameStatusPanelProps = {
   gameOver: boolean;
 };
 
+function formatCombinationType(value: string) {
+  return value
+    .toLowerCase()
+    .split("_")
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
 export default function GameStatusPanel({ game, gameOver }: GameStatusPanelProps) {
   const currentPlayer = game.players[game.current_player];
 
@@ -21,7 +29,12 @@ export default function GameStatusPanel({ game, gameOver }: GameStatusPanelProps
           {game.landlord === null ? "" : game.players[game.landlord]?.name}
         </p>
         <p>
-          <span>Last play</span>
+          <span>
+            Last play
+            {game.last_combination
+              ? ` · ${formatCombinationType(game.last_combination)}`
+              : ""}
+          </span>
           {game.last_play ? (
             <span className="game-card-list">
               {game.last_play.map((card, index) => (
@@ -30,16 +43,6 @@ export default function GameStatusPanel({ game, gameOver }: GameStatusPanelProps
             </span>
           ) : "No active combination"}
         </p>
-        {game.phase !== "bidding" && game.landlord_cards.length > 0 && (
-          <p>
-            <span>Landlord cards</span>
-            <span className="game-card-list">
-              {game.landlord_cards.map((card, index) => (
-                <PlayingCard key={index} card={card} compact />
-              ))}
-            </span>
-          </p>
-        )}
         {game.last_player !== null && (
           <p>
             <span>Last player</span>
@@ -47,6 +50,16 @@ export default function GameStatusPanel({ game, gameOver }: GameStatusPanelProps
           </p>
         )}
       </div>
+      {game.phase !== "bidding" && game.landlord_cards.length > 0 && (
+        <div className="landlord-cards-reveal">
+          <span>Landlord cards</span>
+          <div className="game-card-list">
+            {game.landlord_cards.map((card, index) => (
+              <PlayingCard key={index} card={card} compact />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
