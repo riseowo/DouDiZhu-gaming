@@ -1,5 +1,6 @@
-from cards import Card
-from combination import Combination, CombinationType
+from .cards import Card
+from .combination import Combination
+from .enums import CombinationType
 
 
 class Player:

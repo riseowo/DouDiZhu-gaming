@@ -3,9 +3,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from cards import Suit
-from game import Game
-from player import Player
+from .enums import Suit
+from .game import Game
+from .player import Player
 
 
 app = FastAPI()
@@ -140,8 +140,8 @@ def serialize_game(current_game: Game):
         ),
 
         "last_combination": (
-            current_game.get_last_combination().name
-            if current_game.get_last_combination() is not None
+            combination.name
+            if (combination := current_game.get_last_combination()) is not None
             else None
         ),
     }
@@ -187,9 +187,7 @@ def claim_landlord():
             detail="The landlord has already been chosen.",
         )
 
-    index = current_game.bidding_player
-
-    if not current_game.claim_landlord(index):
+    if not current_game.claim_landlord(current_game.bidding_player):
         raise HTTPException(
             status_code=400,
             detail="Could not claim landlord.",

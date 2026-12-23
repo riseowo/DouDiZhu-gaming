@@ -1,0 +1,335 @@
+ .cardlab-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 36px 6%;
+  color: #e9e1ca;
+  background: radial-gradient(ellipse at 50% 45%, #315c4c, #183d33 55%, #102a25);
+  font-family: Georgia, serif;
+}
+
+.cardlab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #b99b5b55;
+  flex-wrap: wrap;
+}
+
+.cardlab-header h1 {
+  margin: 8px 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+}
+
+.cardlab-eyebrow {
+  margin: 0;
+  color: #c6a76b;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.cardlab-subtitle,
+.cardlab-hint {
+  color: #b9c6b6;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.cardlab-back {
+  padding: 11px 18px;
+  color: #e9e1ca;
+  background: #24483b;
+  border: 1px solid #b99b5b88;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cardlab-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+  gap: 48px;
+  max-width: 1100px;
+  margin: 36px auto 70px;
+}
+
+.cardlab-preview-column {
+  text-align: center;
+}
+
+.cardlab-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 430px;
+  perspective: 1200px;
+  background: radial-gradient(ellipse, #416d5744, transparent 70%);
+}
+
+.inspector-card {
+  width: 220px;
+  height: 320px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1200px;
+  filter: drop-shadow(0 20px 22px #081b17aa);
+}
+
+.inspector-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+
+.inspector-card:hover .inspector-card-inner {
+  translate: 0 -7px;
+}
+
+.inspector-card.is-flipped .inspector-card-inner {
+  transform: rotateY(180deg);
+}
+
+.inspector-card-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border: 2px solid #c9b783;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at 50% 35%, #fffef2, #e9dfc6 75%);
+  color: #24251f;
+  box-shadow: inset 0 0 0 5px #fffdf0, inset 0 0 0 6px #c5ad79;
+}
+
+.inspector-card-back {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+  background: #214b43;
+}
+
+.inspector-back-pattern {
+  display: grid;
+  place-items: center;
+  width: 82%;
+  height: 90%;
+  border: 2px solid #c5a45d;
+  border-radius: 8px;
+  color: #e3c47a;
+  font-size: 70px;
+  background: repeating-linear-gradient(45deg, transparent 0 12px, #ffffff09 12px 14px);
+}
+
+.inspector-corner {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 30px;
+  line-height: 0.95;
+}
+
+.inspector-corner-bottom {
+  top: auto;
+  left: auto;
+  right: 17px;
+  bottom: 17px;
+  transform: rotate(180deg);
+}
+
+.inspector-corner.red,
+.inspector-card-center.red {
+  color: #b43d35;
+}
+
+.inspector-corner.black,
+.inspector-card-center.black {
+  color: #263a39;
+}
+
+.inspector-card-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 105px;
+}
+
+.inspector-joker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+}
+
+.inspector-joker span:first-child {
+  font-size: 90px;
+}
+
+.cardlab-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 25px;
+  border: 1px solid #b99b5b66;
+  border-radius: 12px;
+  background: #102d27aa;
+}
+
+.cardlab-label {
+  display: block;
+  margin: 0 0 13px;
+  color: #c6a76b;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.rank-grid,
+.suit-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.rank-grid {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.suit-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.rank-grid button,
+.suit-grid button,
+.cardlab-reset {
+  padding: 9px 11px;
+  border: 1px solid #b99b5b55;
+  border-radius: 6px;
+  color: #e9e1ca;
+  background: #24483b;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  transition: 160ms ease;
+}
+
+.rank-grid button:hover,
+.suit-grid button:hover,
+.cardlab-reset:hover {
+  background: #416b54;
+  border-color: #d4b46e;
+}
+
+.rank-grid button.active,
+.suit-grid button.active {
+  color: #1d3028;
+  background: #d3b978;
+  border-color: #f0d99d;
+}
+
+.suit-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.suit-grid span {
+  font-size: 22px;
+}
+
+.suit-grid .red {
+  color: #efaaa0;
+}
+
+.suit-grid .black {
+  color: #e9e1ca;
+}
+
+.cardlab-reset {
+  padding: 12px;
+  color: #e9e1ca;
+  background: #795044;
+  border-color: #c58c71;
+}
+
+.cardlab-animation-controls {
+  padding-top: 4px;
+  border-top: 1px solid #b99b5b55;
+}
+
+.cardlab-animation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cardlab-animation-actions button {
+  padding: 9px 11px;
+  border: 1px solid #b99b5b88;
+  border-radius: 6px;
+  color: #e9e1ca;
+  background: #24483b;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  transition: 160ms ease;
+}
+
+.cardlab-animation-actions button:hover {
+  background: #416b54;
+  border-color: #d4b46e;
+}
+
+.cardlab-animation-speed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: #b9c6b6;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.cardlab-animation-speed input {
+  width: min(180px, 55%);
+}
+
+@media (max-width: 760px) {
+  .cardlab-page {
+    padding: 24px 16px;
+  }
+
+  .cardlab-inspector {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .cardlab-stage {
+    min-height: 360px;
+  }
+
+  .inspector-card {
+    width: 180px;
+    height: 260px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspector-card-inner {
+    transition: none;
+  }
+}

@@ -49,6 +49,27 @@ A from-scratch implementation of Dou Dizhu in Python.
 - **FastAPI** — API
 - **Pytest** — Unit testing
 
+## 📁 Project Structure
+
+```text
+backend/
+  enums.py                 Shared card and combination enums
+  cards.py                 Card model
+  deck.py                  Deck creation and dealing
+  combination.py           Combination classification and comparison
+  player.py                Player hand and play rules
+  game.py                  Game state and turn rules
+  main.py                  FastAPI endpoints and serialization
+frontend/src/
+  app/                     Application-level screen selection
+  features/
+    game/                  Game API, state hook, and UI components
+    card-lab/              Card preview and editor controls
+  animations/card/         Reusable card animation effects
+  main.tsx                 Frontend entry point
+tests/                     Backend tests
+```
+
 ---
 
 ## 🚧 Roadmap

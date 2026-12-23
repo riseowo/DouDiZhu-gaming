@@ -1,22 +1,6 @@
 from typing import Counter
-from cards import Card, CardValue
-
-from enum import Enum, auto
-
-class CombinationType(Enum):
-    INVALID = auto()
-    SINGLE = auto()
-    PAIR = auto()
-    TRIPLE = auto()
-    TRIPLE_WITH_SINGLE = auto()
-    TRIPLE_WITH_PAIR = auto()
-    STRAIGHT = auto()
-    DOUBLE_STRAIGHT = auto()
-    AIRPLANE = auto()
-    AIRPLANE_WITH_SINGLES = auto()
-    AIRPLANE_WITH_PAIRS = auto()
-    BOMB = auto()
-    ROCKET = auto()
+from .cards import Card
+from .enums import CardValue, CombinationType
 
 class Combination:
     @staticmethod

@@ -1,0 +1,305 @@
+#root {
+  min-height: 100vh;
+}
+
+.game-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 32px;
+  background: #172e29;
+  color: #f3ead7;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0 auto 32px;
+  max-width: 1400px;
+}
+
+.game-header h1 {
+  margin: 5px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #c6a76b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: #b9c6b6;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game-page button,
+.game-page select {
+  border: 1px solid #b99b5b88;
+  border-radius: 7px;
+  padding: 10px 16px;
+  background: #c6a76b;
+  color: #172e29;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-page button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.game-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.game-page .secondary-button {
+  background: #24483b;
+  color: #f3ead7;
+}
+
+.game-panel,
+.player-panel {
+  max-width: 1400px;
+  margin-right: auto;
+  margin-left: auto;
+  border: 1px solid #b99b5b44;
+  border-radius: 12px;
+  background: #203b33;
+}
+
+.landlord-panel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 24px;
+}
+
+.landlord-panel h2,
+.game-status h2 {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.landlord-panel select {
+  background: #f5efdf;
+  color: #252525;
+}
+
+.game-status {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.status-details {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.status-details p {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+}
+
+.status-details span {
+  color: #c6a76b;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.player-panel {
+  min-width: 0;
+  padding: 16px;
+  border-color: #555;
+}
+
+.player-panel.is-current {
+  border: 2px solid #c99b45;
+}
+
+.player-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.player-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.landlord-tag {
+  color: #e6b95e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.card-count {
+  color: #b9c6b6;
+  font-size: 13px;
+}
+
+.player-hand {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.game-page .playing-card {
+  position: relative;
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 92px;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid #c9b783;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 35%, #fffef8, #e9dfc6 90%);
+  box-shadow: 0 2px 4px #071b1766, inset 0 0 0 3px #fffdf0, inset 0 0 0 4px #c5ad79;
+  font-family: Georgia, serif;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.game-page .playing-card.red {
+  color: #b43d35;
+}
+
+.game-page .playing-card.black {
+  color: #263a39;
+}
+
+.playing-card-corner {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.playing-card-corner-bottom {
+  top: auto;
+  left: auto;
+  right: 8px;
+  bottom: 8px;
+  transform: rotate(180deg);
+}
+
+.playing-card-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 31px;
+}
+
+.game-page .playing-card.is-compact {
+  flex-basis: 42px;
+  width: 42px;
+  height: 60px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px #071b1744, inset 0 0 0 2px #fffdf0, inset 0 0 0 3px #c5ad79;
+}
+
+.playing-card.is-compact .playing-card-corner {
+  top: 5px;
+  left: 5px;
+  font-size: 9px;
+}
+
+.playing-card.is-compact .playing-card-corner-bottom {
+  top: auto;
+  left: auto;
+  right: 5px;
+  bottom: 5px;
+}
+
+.playing-card.is-compact .playing-card-center {
+  font-size: 20px;
+}
+
+.game-page .playing-card.is-selected {
+  transform: translateY(-9px);
+  border: 2px solid #fff0b9;
+  box-shadow: 0 8px 12px #071b1766, inset 0 0 0 3px #fffdf0;
+  background: #fff1c8;
+}
+
+.game-card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.turn-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 18px 20px;
+}
+
+.turn-controls p {
+  margin: 0;
+}
+
+.error-message {
+  max-width: 1400px;
+  margin: 0 auto 18px;
+  color: #ff9999;
+  font-weight: 700;
+}
+
+@media (max-width: 850px) {
+  .players-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-page {
+    padding: 20px 14px;
+  }
+}

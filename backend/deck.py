@@ -1,5 +1,6 @@
 import random
-from cards import Card, CardValue, Suit
+from .cards import Card
+from .enums import CardValue, Suit
 
 
 class Deck:

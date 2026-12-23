@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# 🪄 The Dou Dizhu Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> The cards are virtual. The family grudges are rendered in high definition.
 
-Currently, two official plugins are available:
+A React + TypeScript frontend for the game, powered by Vite and an unreasonable
+number of CSS transforms.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Run the Thing
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Need to make sure it still builds before declaring victory?
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
+npm run lint
 ```
+
+## 🗂️ Where the Cardboard Lives
+
+- `src/app/` — Decides which screen is on stage. It has a clipboard.
+- `src/features/game/` — Game UI, API calls, and state. The rules live on the
+  backend; this folder mostly tries to keep everyone informed.
+- `src/features/card-lab/` — A card workshop for inspecting, editing, and
+  dramatically flipping one card at a time.
+- `src/animations/card/` — Reusable card effects, including pop-in, pop-away,
+  score, and drop. Use responsibly; the cards have already been through enough.
+- `src/main.tsx` — Starts React and imports the global styles. The curtain goes
+  up here.
+
+## 🧪 Quality Control
+
+The production build checks TypeScript and bundles the app. ESLint checks that
+the code has not started playing its own game.
+
+---
+
+*Built with React, TypeScript, Vite, and a tiny deck of dramatic possibilities.*

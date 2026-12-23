@@ -1,17 +1,18 @@
 #!/bin/bash
 
-cd "$(dirname "$0")"
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT_DIR"
 
 # Start backend
 echo "Starting backend..."
-cd backend
-source .venv/bin/activate
-python3 -m uvicorn main:app --reload &
+cd "$ROOT_DIR"
+source backend/.venv/bin/activate
+python3 -m uvicorn backend.main:app --reload &
 BACKEND_PID=$!
 
 # Start frontend
 echo "Starting frontend..."
-cd ../frontend
+cd "$ROOT_DIR/frontend"
 npm run dev &
 FRONTEND_PID=$!
 
