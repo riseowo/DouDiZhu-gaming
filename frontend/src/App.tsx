@@ -17,10 +17,13 @@ type PlayerState = {
 };
 
 type GameState = {
+    phase: "bidding" | "playing" | "finished";
     players: PlayerState[];
     landlord: number | null;
     landlord_cards: CardData[];
     current_player: number;
+    bidding_player: number;
+    bidding_passes: number;
     last_play: CardData[] | null;
     last_player: number | null;
     passes: number;
@@ -44,18 +47,51 @@ async function apiRequest(path: string, method = "GET", body?: object) {
     return data;
 }
 
+const VALUE_ORDER = [
+    "THREE", "FOUR", "FIVE", "SIX", "SEVEN",
+    "EIGHT", "NINE", "TEN", "JACK", "QUEEN",
+    "KING", "ACE", "TWO", "MINOR_JOKER", "MAJOR_JOKER",
+];
+
+function sortCards(cards: CardData[]) {
+    return [...cards].sort(
+        (a, b) => VALUE_ORDER.indexOf(a.value) - VALUE_ORDER.indexOf(b.value)
+    );
+}
+
+function CardButton({
+    card,
+    selected,
+    disabled,
+    onClick,
+}: {
+    card: CardData;
+    selected?: boolean;
+    disabled?: boolean;
+    onClick?: () => void;
+}) {
+    return (
+        <button
+            disabled={disabled}
+            onClick={onClick}
+            style={{
+                ...styles.card,
+                color: card.red ? "#c43b38" : "#222",
+                ...(selected ? styles.selectedCard : {}),
+            }}
+            title={`${card.value} of ${card.suit}`}
+        >
+            <span style={styles.cardRank}>{card.rank}</span>
+            <span style={styles.cardSuit}>{card.symbol}</span>
+        </button>
+    );
+}
+
 export default function App() {
     const [game, setGame] = useState<GameState | null>(null);
     const [selectedCards, setSelectedCards] = useState<number[]>([]);
-    const [landlordChoice, setLandlordChoice] = useState(0);
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
-
-    async function refreshGame() {
-        const state = await apiRequest("/game/state");
-        setGame(state);
-        setSelectedCards([]);
-    }
 
     async function createGame() {
         try {
@@ -63,9 +99,9 @@ export default function App() {
             setError("");
 
             const state = await apiRequest("/game/new", "POST");
+
             setGame(state);
             setSelectedCards([]);
-            setLandlordChoice(0);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to create game.");
         } finally {
@@ -79,6 +115,7 @@ export default function App() {
             setError("");
 
             const state = await apiRequest(path, "POST", body);
+
             setGame(state);
             setSelectedCards([]);
         } catch (err) {
@@ -97,9 +134,7 @@ export default function App() {
     }
 
     useEffect(() => {
-        refreshGame().catch(() => {
-            // No game exists yet. The user can create one.
-        });
+        createGame();
     }, []);
 
     if (!game) {
@@ -107,19 +142,21 @@ export default function App() {
             <main style={styles.container}>
                 <h1>Dou Dizhu</h1>
                 <p>Chinese grandpa game with a landlord.</p>
-
-                <button onClick={createGame} disabled={busy}>
-                    {busy ? "Creating..." : "New Game"}
-                </button>
-
-                {error && <p style={styles.error}>{error}</p>}
+                <p>{busy ? "Dealing cards..." : error}</p>
+                {!busy && (
+                    <button onClick={createGame}>New Game</button>
+                )}
             </main>
         );
     }
 
     const currentPlayer = game.players[game.current_player];
-    const needsLandlord = game.landlord === null;
-    const gameOver = game.winner !== null;
+    const bidding = game.phase === "bidding";
+    const gameOver = game.phase === "finished";
+
+    const displayedLastPlay = game.last_play
+        ? sortCards(game.last_play)
+        : [];
 
     return (
         <main style={styles.container}>
@@ -136,154 +173,181 @@ export default function App() {
 
             {error && <p style={styles.error}>{error}</p>}
 
-            {needsLandlord ? (
-                <section style={styles.panel}>
-                    <h2>Choose the Landlord</h2>
+            {bidding ? (
+                <section style={styles.status}>
+                    <h2>{currentPlayer.name}'s decision</h2>
 
-                    <select
-                        value={landlordChoice}
-                        onChange={e => setLandlordChoice(Number(e.target.value))}
-                    >
-                        {game.players.map((player, index) => (
-                            <option key={index} value={index}>
+                    <p>
+                        Choose whether to become landlord.
+                    </p>
+
+                    <p>
+                        {game.bidding_passes} of 2 players have passed.
+                    </p>
+
+                    <div style={styles.controls}>
+                        <button
+                            disabled={busy}
+                            onClick={() =>
+                                performAction("/game/landlord/claim")
+                            }
+                        >
+                            Claim Landlord
+                        </button>
+
+                        <button
+                            disabled={busy}
+                            onClick={() =>
+                                performAction("/game/landlord/pass")
+                            }
+                        >
+                            Pass
+                        </button>
+                    </div>
+                </section>
+            ) : (
+                <section style={styles.status}>
+                    <h2>
+                        {gameOver
+                            ? `${game.winner} wins!`
+                            : `${currentPlayer.name}'s turn`}
+                    </h2>
+
+                    <p>
+                        Landlord: {game.players[game.landlord!]?.name}
+                    </p>
+
+                    {game.last_play ? (
+                        <>
+                            <p>
+                                Last play:{" "}
+                                {displayedLastPlay
+                                    .map(c => c.rank + c.symbol)
+                                    .join(", ")}
+                            </p>
+
+                            {game.last_combination && (
+                                <p>Combination: {game.last_combination}</p>
+                            )}
+                        </>
+                    ) : (
+                        <p>No active combination — lead the round.</p>
+                    )}
+
+                    {game.last_player !== null && (
+                        <p>
+                            Last player:{" "}
+                            {game.players[game.last_player]?.name}
+                        </p>
+                    )}
+                </section>
+            )}
+
+            <section style={styles.players}>
+                {game.players.map((player, playerIndex) => {
+                    const isCurrent = bidding
+                        ? playerIndex === game.bidding_player
+                        : playerIndex === game.current_player;
+
+                    return (
+                        <div
+                            key={playerIndex}
+                            style={{
+                                ...styles.player,
+                                border: isCurrent
+                                    ? "2px solid #c99b45"
+                                    : "1px solid #555",
+                            }}
+                        >
+                            <h2>
                                 {player.name}
-                            </option>
+
+                                {playerIndex === game.landlord && (
+                                    <span style={styles.landlord}>
+                                        {" "}LANDLORD
+                                    </span>
+                                )}
+
+                                {bidding && isCurrent && (
+                                    <span style={styles.landlord}>
+                                        {" "}DECIDING
+                                    </span>
+                                )}
+                            </h2>
+
+                            <p>{player.hand.length} cards</p>
+
+                            <div style={styles.hand}>
+                                {player.hand.map((card, cardIndex) => {
+                                    const selected =
+                                        !bidding &&
+                                        isCurrent &&
+                                        selectedCards.includes(cardIndex);
+
+                                    return (
+                                        <CardButton
+                                            key={`${card.value}-${card.suit}-${cardIndex}`}
+                                            card={card}
+                                            selected={selected}
+                                            disabled={
+                                                !isCurrent ||
+                                                bidding ||
+                                                busy ||
+                                                gameOver
+                                            }
+                                            onClick={() => toggleCard(cardIndex)}
+                                        />
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    );
+                })}
+            </section>
+
+            {bidding && (
+                <section style={styles.status}>
+                    <h3>Landlord cards</h3>
+                    <p>These three cards are set aside until someone claims landlord.</p>
+
+                    <div style={styles.hand}>
+                        {game.landlord_cards.map((card, index) => (
+                            <CardButton
+                                key={index}
+                                card={card}
+                                disabled
+                            />
                         ))}
-                    </select>
+                    </div>
+                </section>
+            )}
+
+            {!bidding && !gameOver && (
+                <section style={styles.controls}>
+                    <p>
+                        Playing as: <strong>{currentPlayer.name}</strong>
+                    </p>
+
+                    <p>Selected cards: {selectedCards.length}</p>
 
                     <button
-                        disabled={busy}
+                        disabled={busy || selectedCards.length === 0}
                         onClick={() =>
-                            performAction("/game/landlord", {
-                                index: landlordChoice,
+                            performAction("/game/play", {
+                                indices: selectedCards,
                             })
                         }
                     >
-                        Confirm Landlord
+                        Play
+                    </button>
+
+                    <button
+                        disabled={busy || game.last_play === null}
+                        onClick={() => performAction("/game/pass")}
+                    >
+                        Pass
                     </button>
                 </section>
-            ) : (
-                <>
-                    <section style={styles.status}>
-                        <h2>
-                            {gameOver
-                                ? `${game.winner} wins!`
-                                : `${currentPlayer.name}'s turn`}
-                        </h2>
-
-                        <p>
-                            Landlord: {game.players[game.landlord!]?.name}
-                        </p>
-
-                        <p>
-                            {game.last_play
-                                ? `Last play: ${game.last_play.map(c => c.rank + c.symbol).join(", ")}`
-                                : "No active combination — lead the round."}
-                        </p>
-
-                        {game.last_combination && (
-                            <p>Combination: {game.last_combination}</p>
-                        )}
-
-                        {game.last_player !== null && (
-                            <p>
-                                Last player: {game.players[game.last_player]?.name}
-                            </p>
-                        )}
-                    </section>
-
-                    <section style={styles.players}>
-                        {game.players.map((player, playerIndex) => {
-                            const isCurrent = playerIndex === game.current_player;
-
-                            return (
-                                <div
-                                    key={playerIndex}
-                                    style={{
-                                        ...styles.player,
-                                        border: isCurrent
-                                            ? "2px solid #c99b45"
-                                            : "1px solid #555",
-                                    }}
-                                >
-                                    <h2>
-                                        {player.name}
-                                        {playerIndex === game.landlord && (
-                                            <span style={styles.landlord}>
-                                                {" "}LANDLORD
-                                            </span>
-                                        )}
-                                    </h2>
-
-                                    <p>{player.hand.length} cards</p>
-
-                                    <div style={styles.hand}>
-                                        {player.hand.map((card, cardIndex) => {
-                                            const selected =
-                                                isCurrent &&
-                                                selectedCards.includes(cardIndex);
-
-                                            return (
-                                                <button
-                                                    key={`${card.value}-${card.suit}-${cardIndex}`}
-                                                    disabled={
-                                                        !isCurrent ||
-                                                        busy ||
-                                                        gameOver
-                                                    }
-                                                    onClick={() => toggleCard(cardIndex)}
-                                                    style={{
-                                                        ...styles.card,
-                                                        color: card.red ? "#c43b38" : "#222",
-                                                        ...(selected ? styles.selectedCard : {}),
-                                                    }}
-                                                    title={`${card.value} of ${card.suit}`}
-                                                >
-                                                    <span style={styles.cardRank}>
-                                                        {card.rank}
-                                                    </span>
-                                                    <span style={styles.cardSuit}>
-                                                        {card.symbol}
-                                                    </span>
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </section>
-
-                    {!gameOver && (
-                        <section style={styles.controls}>
-                            <p>
-                                Playing as: <strong>{currentPlayer.name}</strong>
-                            </p>
-
-                            <p>
-                                Selected cards: {selectedCards.length}
-                            </p>
-
-                            <button
-                                disabled={busy || selectedCards.length === 0}
-                                onClick={() =>
-                                    performAction("/game/play", {
-                                        indices: selectedCards,
-                                    })
-                                }
-                            >
-                                Play
-                            </button>
-
-                            <button
-                                disabled={busy || game.last_play === null}
-                                onClick={() => performAction("/game/pass")}
-                            >
-                                Pass
-                            </button>
-                        </section>
-                    )}
-                </>
             )}
         </main>
     );
@@ -307,10 +371,6 @@ const styles: Record<string, React.CSSProperties> = {
         background: "#25463c",
         padding: "24px",
         borderRadius: "12px",
-        display: "flex",
-        gap: "16px",
-        alignItems: "center",
-        flexWrap: "wrap",
     },
     status: {
         background: "#25463c",

@@ -1,3 +1,4 @@
+
 from cards import Card
 from deck import Deck
 from player import Player
@@ -16,9 +17,13 @@ class Game:
         self.landlord_cards: list[Card] = []
 
         self.current_player: int = 0
+        self.bidding_player: int = 0
+        self.bidding_passes: int = 0
+
         self.last_play: list[Card] | None = None
         self.last_player: int | None = None
         self.passes: int = 0
+
         self.winner: Player | None = None
 
     def deal(self) -> None:
@@ -31,23 +36,60 @@ class Game:
 
         self.landlord = None
         self.current_player = 0
+        self.bidding_player = 0
+        self.bidding_passes = 0
+
         self.last_play = None
         self.last_player = None
         self.passes = 0
         self.winner = None
 
-    def set_landlord(self, index: int) -> None:
+    def claim_landlord(self, index: int) -> bool:
+        if self.landlord is not None:
+            return False
+
+        if index != self.bidding_player:
+            return False
+
+        self._assign_landlord(index)
+        return True
+
+    def pass_landlord(self) -> bool:
+        if self.landlord is not None:
+            return False
+
+        self.bidding_passes += 1
+
+        if self.bidding_passes == 2:
+            # The third player is forced to become landlord.
+            forced_player = (self.bidding_player + 1) % 3
+            self._assign_landlord(forced_player)
+        else:
+            self.bidding_player = (self.bidding_player + 1) % 3
+
+        return True
+
+    def _assign_landlord(self, index: int) -> None:
         self.landlord = index
+
         self.players[index].hand.extend(self.landlord_cards)
+        self.players[index].hand.sort(key=lambda card: card.value)
+
         self.current_player = index
+
+        self.last_play = None
+        self.last_player = None
+        self.passes = 0
 
     def next_player(self) -> None:
         self.current_player = (self.current_player + 1) % 3
 
     def play(self, indices: list[int]) -> bool:
+        if self.landlord is None or self.is_over():
+            return False
+
         player = self.players[self.current_player]
 
-        # Validate indices before selecting cards
         if len(set(indices)) != len(indices):
             return False
 
@@ -56,7 +98,6 @@ class Game:
 
         cards = player.select_cards(indices)
 
-        # Validate and remove cards from hand
         if not player.play_cards(indices, self.last_play):
             return False
 
@@ -72,6 +113,9 @@ class Game:
         return True
 
     def pass_turn(self) -> bool:
+        if self.landlord is None or self.is_over():
+            return False
+
         if self.last_play is None or self.last_player is None:
             return False
 

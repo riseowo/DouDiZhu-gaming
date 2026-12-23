@@ -8,7 +8,7 @@ class Player:
         self.hand: list[Card] = []
 
     def receive_cards(self, cards: list[Card]) -> None:
-        self.hand = cards
+        self.hand = sorted(cards, key=lambda card: card.value)
 
     def clear_hand(self) -> None:
         self.hand.clear()
