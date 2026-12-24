@@ -1,4 +1,5 @@
 import type { CardState } from "../types";
+import { getCardImageUrl } from "../../cardImages";
 
 type PlayingCardProps = {
   card: CardState;
@@ -19,27 +20,20 @@ export default function PlayingCard({
     card.value === "MINOR_JOKER" ? "SJ" :
     card.value === "MAJOR_JOKER" ? "BJ" :
     card.rank;
-  const color = card.red ? "red" : "black";
-  const className = `playing-card ${color} ${selected ? "is-selected" : ""} ${compact ? "is-compact" : ""}`;
+  const className = `playing-card ${selected ? "is-selected" : ""} ${compact ? "is-compact" : ""}`;
   const label = `${rank} ${card.suit.toLowerCase()}`;
-  const face = (
-    <>
-      <span className="playing-card-corner">
-        <span>{rank}</span>
-        <span>{card.symbol}</span>
-      </span>
-      <span className="playing-card-center">{card.symbol}</span>
-      <span className="playing-card-corner playing-card-corner-bottom">
-        <span>{rank}</span>
-        <span>{card.symbol}</span>
-      </span>
-    </>
+  const image = (
+    <img
+      className="playing-card-image"
+      src={getCardImageUrl(rank, card.suit)}
+      alt=""
+    />
   );
 
   if (!onClick) {
     return (
       <div className={className} role="img" aria-label={label}>
-        {face}
+        {image}
       </div>
     );
   }
@@ -52,7 +46,7 @@ export default function PlayingCard({
       onClick={onClick}
       aria-label={label}
     >
-      {face}
+      {image}
     </button>
   );
 }

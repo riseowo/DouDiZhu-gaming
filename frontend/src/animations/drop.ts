@@ -1,5 +1,5 @@
 import { playSmoke } from "./smoke";
-import type { CardAnimationContext } from "./types";
+import type { CardAnimationContext } from "./controller/types";
 
 const HANG_MS = 420;
 const FALL_MS = 190;

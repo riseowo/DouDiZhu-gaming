@@ -1,4 +1,4 @@
-import type { CardAnimationContext } from "./types";
+import type { CardAnimationContext } from "./controller/types";
 
 export async function playPopIn(context: CardAnimationContext) {
   context.blip(380);
@@ -11,7 +11,7 @@ export async function playPopIn(context: CardAnimationContext) {
         { transform: "scale(.94)", offset: 0.82 },
         { transform: "scale(1)" },
       ],
-      260
+      350
     )
   );
 }

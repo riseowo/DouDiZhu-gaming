@@ -1,4 +1,4 @@
-export type CardAnimationName = "Pop in" | "Pop away" | "Pop + $" | "Drop";
+export type CardAnimationName = "Pop in" | "Pop away" | "Pop + $" | "Drop" | "Boom";
 
 export type CardAnimationContext = {
   card: HTMLElement;

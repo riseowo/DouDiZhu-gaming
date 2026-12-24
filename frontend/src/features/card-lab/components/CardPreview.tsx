@@ -3,9 +3,10 @@ import {
   createCardAnimator,
   type CardAnimator,
   type CardAnimationName,
-} from "../../../animations/card";
+} from "../../../animations";
 import CardControls from "./CardControls";
 import { SUITS } from "../cardOptions";
+import { getCardBackImageUrl, getCardImageUrl } from "../../cardImages";
 
 export default function CardPreview() {
   const [rank, setRank] = useState("A");
@@ -29,10 +30,6 @@ export default function CardPreview() {
 
   const selectedSuit = SUITS.find((item) => item.name === suit)!;
   const isJoker = rank === "SJ" || rank === "BJ";
-  const symbol = isJoker ? "★" : selectedSuit.symbol;
-  const color = isJoker
-    ? rank === "SJ" ? "black" : "red"
-    : selectedSuit.color;
 
   function applyAnimation(effect: CardAnimationName) {
     if (!animator.current) return;
@@ -73,26 +70,18 @@ export default function CardPreview() {
           >
             <span className="inspector-card-inner">
               <span className="inspector-card-face inspector-card-front">
-                <span className={`inspector-corner ${color}`}>
-                  <span>{rank}</span>
-                  <span>{symbol}</span>
-                </span>
-                <span className={`inspector-card-center ${color}`}>
-                  {isJoker ? (
-                    <span className="inspector-joker">
-                      <span>✦</span>
-                      <span>{rank === "SJ" ? "SMALL" : "BIG"}</span>
-                      <span>JOKER</span>
-                    </span>
-                  ) : symbol}
-                </span>
-                <span className={`inspector-corner inspector-corner-bottom ${color}`}>
-                  <span>{rank}</span>
-                  <span>{symbol}</span>
-                </span>
+                <img
+                  className="inspector-card-image"
+                  src={getCardImageUrl(rank, isJoker ? rank : selectedSuit.name)}
+                  alt=""
+                />
               </span>
               <span className="inspector-card-face inspector-card-back">
-                <span className="inspector-back-pattern">✿</span>
+                <img
+                  className="inspector-card-image"
+                  src={getCardBackImageUrl()}
+                  alt=""
+                />
               </span>
             </span>
           </button>

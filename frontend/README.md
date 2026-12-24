@@ -26,8 +26,8 @@ npm run lint
   backend; this folder mostly tries to keep everyone informed.
 - `src/features/card-lab/` — A card workshop for inspecting, editing, and
   dramatically flipping one card at a time.
-- `src/animations/card/` — Reusable card effects, including pop-in, pop-away,
-  score, and drop. Use responsibly; the cards have already been through enough.
+- `src/animations/` — Reusable card effects and their controller. See
+  [`src/animations/README.md`](./src/animations/README.md) for how to add one.
 - `src/main.tsx` — Starts React and imports the global styles. The curtain goes
   up here.
 

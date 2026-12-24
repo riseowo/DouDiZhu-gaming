@@ -1,4 +1,4 @@
-import type { CardAnimationContext } from "./types";
+import type { CardAnimationContext } from "./controller/types";
 
 export function playSmoke(context: CardAnimationContext) {
   for (let index = 0; index < 9; index++) {

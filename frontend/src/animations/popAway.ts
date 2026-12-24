@@ -1,4 +1,4 @@
-import type { CardAnimationContext } from "./types";
+import type { CardAnimationContext } from "./controller/types";
 
 const SWELL = 1.18;
 

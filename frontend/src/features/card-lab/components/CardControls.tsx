@@ -1,7 +1,13 @@
-import type { CardAnimationName } from "../../../animations/card/types";
+import type { CardAnimationName } from "../../../animations";
 import { RANKS, SUITS } from "../cardOptions";
 
-const ANIMATIONS: CardAnimationName[] = ["Pop in", "Pop away", "Pop + $", "Drop"];
+const ANIMATIONS: CardAnimationName[] = [
+  "Pop in",
+  "Pop away",
+  "Pop + $",
+  "Drop",
+  "Boom",
+];
 
 type CardControlsProps = {
   rank: string;

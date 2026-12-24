@@ -1,5 +1,5 @@
 import { playPopAway } from "./popAway";
-import type { CardAnimationContext } from "./types";
+import type { CardAnimationContext } from "./controller/types";
 
 export async function playScore(context: CardAnimationContext) {
   await playPopAway(context);
