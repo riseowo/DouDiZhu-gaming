@@ -49,6 +49,31 @@ A from-scratch implementation of Dou Dizhu in Python.
 - **FastAPI** — API
 - **Pytest** — Unit testing
 
+## 🚀 Setup
+
+You need Python 3 and Node.js (20.19+ or 22.12+). Run these from the project root.
+
+First time only:
+
+```bash
+python3 -m venv backend/.venv
+source backend/.venv/bin/activate
+pip install -r requirements.txt
+(cd frontend && npm install)
+```
+
+Then start both servers:
+
+```bash
+./start.sh
+```
+
+Open http://localhost:5173. The API runs on port 8000, and Ctrl+C stops both.
+
+The frontend must be on port 5173, the only origin the backend accepts. If Vite picks another port, stop whatever is using 5173 and restart.
+
+---
+
 ## 📁 Project Structure
 
 ```text
@@ -96,7 +121,8 @@ tests/                     Backend tests
 ## 🧪 Testing
 
 ```bash
-pytest -v
+source backend/.venv/bin/activate
+python -m pytest -v
 ```
 
 Because losing to your grandfather is acceptable. Losing to an indexing bug is not.
