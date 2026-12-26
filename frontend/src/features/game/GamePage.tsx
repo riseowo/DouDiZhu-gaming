@@ -1,3 +1,5 @@
+import { useState } from "react";
+import HowToPlay from "../how-to-play/HowToPlay";
 import GameHeader from "./components/GameHeader";
 import GameSetupPanel from "./components/GameSetupPanel";
 import GameStatusPanel from "./components/GameStatusPanel";
@@ -20,9 +22,15 @@ export default function GamePage({ onOpenCardLab }: GamePageProps) {
     performAction,
     toggleCard,
   } = useGame();
+  const [showHowToPlay, setShowHowToPlay] = useState(false);
 
   const currentPlayer = game?.players[game.current_player];
   const gameOver = game?.phase === "finished";
+
+  // Rendered from here so the game in progress stays in state.
+  if (showHowToPlay) {
+    return <HowToPlay onBack={() => setShowHowToPlay(false)} />;
+  }
 
   return (
     <main className="game-page">
@@ -31,6 +39,7 @@ export default function GamePage({ onOpenCardLab }: GamePageProps) {
         hasGame={game !== null}
         onNewGame={createNewGame}
         onOpenCardLab={onOpenCardLab}
+        onOpenHowToPlay={() => setShowHowToPlay(true)}
       />
       {error && <p className="error-message">{error}</p>}
 

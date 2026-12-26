@@ -3,6 +3,7 @@ type GameHeaderProps = {
   hasGame: boolean;
   onNewGame: () => void;
   onOpenCardLab: () => void;
+  onOpenHowToPlay: () => void;
 };
 
 export default function GameHeader({
@@ -10,6 +11,7 @@ export default function GameHeader({
   hasGame,
   onNewGame,
   onOpenCardLab,
+  onOpenHowToPlay,
 }: GameHeaderProps) {
   return (
     <header className="game-header">
@@ -21,6 +23,9 @@ export default function GameHeader({
         </p>
       </div>
       <div className="header-actions">
+        <button className="secondary-button" onClick={onOpenHowToPlay}>
+          How to Play
+        </button>
         <button className="secondary-button" onClick={onOpenCardLab}>
           Card Lab
         </button>
